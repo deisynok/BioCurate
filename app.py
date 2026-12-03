@@ -981,18 +981,25 @@ elif selected == "Imagem":
                         st.subheader("Informações da Amostra")
                         st.write(f"**Tombo:** {row.get('barcode', 'Não informado')}")
                         st.write(f"**Arquivo:** {row.get('ArchiveName', 'Não informado')}")
-
+                        
+                        # Familia da amostra  
                         familia = row.get("family")
 
                         if pd.notna(familia) and str(familia).strip() not in ["", "#N/A"]:
                             st.write(f"**Família:** {familia}")
                         else:
                             st.write("**Família:** Indet.")
-                             
+                        
+                        # Nome da amostra     
                         nome = row.get("scientificName")
 
                         if pd.notna(nome) and str(nome).strip() not in ["", "#N/A"]:
-                            st.write(f"**Nome:** *{nome}*")
+                            partes = str(nome).strip().split()
+
+                            nome_cientifico = " ".join(partes[:2])
+                            autoria = " ".join(partes[2:])
+
+                            st.write(f"**Nome:** *{nome_cientifico}* {autoria}")
                         else:
                             st.write("**Nome:** Indet.")
                         
