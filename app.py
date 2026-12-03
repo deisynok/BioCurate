@@ -1018,8 +1018,7 @@ elif selected == "Imagem":
 
                     try:
                         plantnet_response = identificar_com_plantnet(
-                            image_prepared_bytes
-                            #,organ=organ_option
+                            image_prepared_bytes                           
                         )
 
                         mostrar_resultados_plantnet(plantnet_response)
