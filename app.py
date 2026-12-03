@@ -929,16 +929,6 @@ elif selected == "Imagem":
         key="tombo_input"
     )
 
-    organ_option = st.selectbox(
-        "Órgão vegetal para envio ao Pl@ntNet",
-        options=["auto", "leaf", "flower", "fruit", "bark"],
-        index=0,
-        help=(
-            "Use 'auto' para exsicata inteira. Use 'leaf', 'flower', 'fruit' ou 'bark' "
-            "quando a imagem estiver claramente recortada para esse órgão."
-        )
-    )
-
     if st.button("🔍 Buscar por Tombo", key="buscar_tombo", use_container_width=True):
         if not codigo:
             st.warning("Digite um número de tombo para buscar.")
