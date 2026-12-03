@@ -982,20 +982,28 @@ elif selected == "Imagem":
                         st.write(f"**Tombo:** {row.get('barcode', 'Não informado')}")
                         st.write(f"**Arquivo:** {row.get('ArchiveName', 'Não informado')}")
 
-                        if "family" in row.index and pd.notna(row.get("family")):
-                            st.write(f"**Família:** {row.get('family')}")
+                        familia = row.get("family")
 
-                        if "scientificName" in row.index and pd.notna(row.get("scientificName")):
-                            st.write(f"**Nome:** *{row.get('scientificName')}*")
+                        if pd.notna(familia) and str(familia).strip() not in ["", "#N/A"]:
+                            st.write(f"**Família:** {familia}")
+                        else:
+                            st.write("**Família:** Indet.")
+                             
+                        nome = row.get("scientificName")
+
+                        if pd.notna(nome) and str(nome).strip() not in ["", "#N/A"]:
+                            st.write(f"**Nome:** *{nome}*")
+                        else:
+                            st.write("**Nome:** Indet.")
                         
                         # Localização física da amostra
                         armario = row.get("dynamicProperties")
 
                         if pd.notna(armario) and str(armario).strip():
                             armario = str(armario).replace("|", ", ")
-                            st.write(f"**Armário(s):** {armario}")
+                            st.write(f"**Armário:** {armario}")
                         else:
-                            st.write("**Armário(s):** Não informado")
+                            st.write("**Armário:** Não informado")
                             
                         st.write(f"**URL:** [Abrir imagem original]({row.get('UrlExsicata')})")
 
