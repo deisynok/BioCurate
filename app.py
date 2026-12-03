@@ -997,7 +997,16 @@ elif selected == "Imagem":
 
                         if "scientificName" in row.index and pd.notna(row.get("scientificName")):
                             st.write(f"**Nome:** *{row.get('scientificName')}*")
+                        
+                        # Localização física da amostra
+                        armario = row.get("dynamicProperties")
 
+                        if pd.notna(armario) and str(armario).strip():
+                            armario = str(armario).replace("|", ", ")
+                            st.write(f"**Armário(s):** {armario}")
+                        else:
+                            st.write("**Armário(s):** Não informado")
+                            
                         st.write(f"**URL:** [Abrir imagem original]({row.get('UrlExsicata')})")
 
                     st.info("Enviando para Pl@ntNet...")
